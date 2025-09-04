@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ขอโทษนะคะ... 🥺</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #fecfef, #ff9a9e);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .paper {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+        }
+        
+        .paper:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px) rotate(-5deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotate(-2deg);
+            }
+        }
+        
+        .title {
+            font-size: 2.5em;
+            color: #e74c3c;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .message {
+            font-size: 1.2em;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .heart {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: #e74c3c;
+            margin: 0 10px;
+            transform: rotate(-45deg);
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        .heart:before,
+        .heart:after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            position: absolute;
+            left: 10px;
+            background: #e74c3c;
+            border-radius: 50%;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+        
+        .heart:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+        
+        @keyframes heartbeat {
+            0%, 40%, 80%, 100% { transform: rotate(-45deg) scale(1); }
+            20%, 60% { transform: rotate(-45deg) scale(1.15); }
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: rgba(231, 76, 60, 0.6);
+            font-size: 2em;
+            animation: float 6s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .button {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-family: 'Kanit', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+            margin: 10px;
+        }
+        
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.6);
+        }
+        
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        @keyframes sparkle {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(180deg);
+                opacity: 0;
+            }
+        }
+        
+        .flowers {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><text y="15" font-size="16">🌸🌺🌷🌻🌹</text></svg>') repeat-x;
+            opacity: 0.7;
+            animation: sway 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes sway {
+            0% { transform: translateX(0px); }
+            100% { transform: translateX(20px); }
+        }
+        
+        .cute-face {
+            font-size: 4em;
+            animation: blink 3s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floating-hearts"></div>
+    <div class="flowers"></div>
+    
+    <div class="container">
+        <div class="paper">
+            <div class="cute-face">🥺</div>
+            <h1 class="title">ขอโทษนะคะ...</h1>
+            <div class="heart"></div>
+            
+            <div class="message">
+                 <p>รู้ว่าเค้าทำผิด รู้ว่าทำให้เธอรอเค้า</p>
+                <p>เค้าขอโทษจริงๆน้า เค้าเล่นเกมเพลินอะ ❤️</p>
+                <br>
+                <p>ยอมรับว่าเค้าผิด</p>
+                <p>ให้อภัยเค้าได้ไหมแงงงง 🙏</p>
+                <br>
+                <p><strong>หายงอนหายโกธรเค้าน้า</strong></p>
+                <p>เธอไม่ตอบเค้าตั้งแต่เช้า เค้ากลัวเธอหายไป.. 💔</p>
+            </div>
+            
+            <button class="button" onclick="showMessage()">กดที่นี่ถ้าหายโกธรเค้า ❤️</button>
+            <button class="button" onclick="moreApology()">ฟังคำขอโทษเพิ่มเติม 🥺</button>
+        </div>
+    </div>
+
+    <script>
+        // สร้างหัวใจลอย
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('floating-hearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        
+        // สร้างหัวใจทุก 1 วินาที
+        setInterval(createFloatingHeart, 1000);
+        
+        // เอฟเฟกต์ประกายไฟ
+        function createSparkle(e) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.innerHTML = '✨';
+            sparkle.style.left = e.clientX + 'px';
+            sparkle.style.top = e.clientY + 'px';
+            sparkle.style.animation = 'sparkle 1s ease-out';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1000);
+        }
+        
+        document.addEventListener('click', createSparkle);
+        
+        function showMessage() {
+            alert('ยิ้มหน่อยนะคะ เธอยิ้มเธอน่ารักมาก! 😊💕\n\nอยากกอดเธออออ! 🌟');
+        }
+        
+        function moreApology() {
+            const messages = [
+                'เค้ายอมทำอะไรก็ได้เพื่อเธอ ขอแค่เธอหายโกรธเถอะนะ 🥺💝',
+                'จะซื้อของอร่อยให้กิน จะพาไปเที่ยว จะทำทุกอย่างตามที่เธอต้องการ! 🍰🎠',
+                'เธอคือดาวดวงเดียวในใจเรา ไม่มีใครแทนได้เลย ⭐💖',
+                'ขอโทษที่ทำให้น้องหัวใจสลาย เค้าจะไม่ทำอีกแล้วสัญญา! 💔➡️💝'
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            alert(randomMessage);
+        }
+        
+        // สร้างหัวใจเริ่มต้น
+        for(let i = 0; i < 5; i++) {
+            setTimeout(createFloatingHeart, i * 500);
+        }
+    </script>
+</body>
+</html>
